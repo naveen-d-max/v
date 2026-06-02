@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>120 Prompt Codes for Claude</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #E8522A;
+    --orange-light: #f2795a;
+    --bg: #FAF7F4;
+    --card-bg: #FFFFFF;
+    --text: #1a1a1a;
+    --text-muted: #888;
+    --shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Decorative burst SVG */
+  .burst {
+    display: inline-block;
+    width: 52px; height: 52px;
+    background: var(--orange);
+    clip-path: polygon(
+      50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+      50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%,
+      50% 0%, 57% 26%, 72% 18%, 64% 38%, 82% 46%,
+      65% 52%, 74% 70%, 58% 62%, 50% 80%, 42% 62%,
+      26% 70%, 35% 52%, 18% 46%, 36% 38%, 28% 18%, 43% 26%
+    );
+    animation: spin 20s linear infinite;
+  }
+  .burst.sm { width: 30px; height: 30px; }
+  .burst.ghost { background: rgba(232,82,42,0.15); }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── COVER ── */
+  #cover {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-burst {
+    position: absolute;
+    pointer-events: none;
+  }
+  .bg-burst.tl { top: 20px; left: 16px; }
+  .bg-burst.tr { top: 20px; right: 16px; }
+  .bg-burst.bl { bottom: 20px; left: 16px; }
+  .bg-burst.br { bottom: 20px; right: 16px; }
+
+  .cover-logo {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    margin-bottom: 32px;
+  }
+  .cover-logo span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px; font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .cover-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: 48px 40px;
+    text-align: center;
+    width: 100%;
+    position: relative;
+  }
+
+  .cover-card h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 10vw, 58px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .cover-card h1 span { color: var(--orange); }
+  .cover-card .subtitle {
+    font-size: 17px; font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+  }
+
+  .chapter-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    margin-bottom: 40px;
+  }
+  .chapter-pill {
+    background: #f4f0ec;
+    border: none; border-radius: 100px;
+    padding: 8px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chapter-pill:hover { background: var(--orange); color: #fff; transform: translateY(-1px); }
+
+  .start-btn {
+    background: var(--orange);
+    color: #fff;
+    border: none; border-radius: 14px;
+    padding: 16px 40px;
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .start-btn:hover { background: #c44420; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,82,42,0.35); }
+
+  .cover-footer { margin-top: 28px; font-size: 13px; color: var(--text-muted); }
+
+  /* ── BOOK ── */
+  #book { display: none; width: 100%; max-width: 480px; min-height: 100vh; }
+
+  /* Nav bar */
+  .nav-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 20px 0;
+    margin-bottom: 8px;
+  }
+  .nav-back {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 0;
+    transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--orange); }
+  .nav-progress {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--text-muted);
+  }
+
+  /* Chapter tabs */
+  .tab-scroll {
+    display: flex; gap: 8px;
+    overflow-x: auto; padding: 0 20px 12px;
+    scrollbar-width: none;
+  }
+  .tab-scroll::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    background: #f0ece8; border: none; border-radius: 100px;
+    padding: 8px 16px;
+    font-family: 'DM Mono', monospace; font-size: 11.5px;
+    color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--orange); color: #fff; }
+
+  /* Page */
+  .page {
+    padding: 0 20px 100px;
+    animation: fadeUp 0.35s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform:none; } }
+
+  .page-header {
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+    padding: 24px 0 20px;
+    position: relative;
+  }
+  .page-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(26px, 7vw, 34px);
+    font-weight: 800;
+    color: var(--text);
+    text-align: center;
+  }
+
+  /* Terminal card */
+  .terminal {
+    background: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .terminal-bar {
+    background: #f5f2ef;
+    padding: 12px 16px;
+    display: flex; gap: 8px; align-items: center;
+    border-bottom: 1px solid #ede9e5;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #FF5F57; }
+  .dot.y { background: #FFBD2E; }
+  .dot.g { background: #28C840; }
+
+  .cmd-list { padding: 12px 8px; }
+
+  .cmd-item {
+    display: flex; align-items: flex-start;
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+    gap: 0;
+  }
+  .cmd-item:hover { background: #faf7f4; }
+  .cmd-item:hover .cmd-name { color: var(--orange); }
+
+  .cmd-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px; font-weight: 500;
+    color: var(--text);
+    min-width: 148px;
+    transition: color 0.15s;
+    flex-shrink: 0;
+  }
+  .cmd-sep {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px; color: var(--text-muted);
+    margin: 0 4px; flex-shrink: 0;
+  }
+  .cmd-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px; color: #555;
+  }
+
+  /* Search */
+  .search-wrap {
+    padding: 0 0 14px;
+    position: relative;
+  }
+  .search-input {
+    width: 100%;
+    background: var(--card-bg);
+    border: 1.5px solid #e5e0da;
+    border-radius: 12px;
+    padding: 12px 16px 12px 40px;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--orange); }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); font-size: 15px; pointer-events: none;
+  }
+
+  /* Tooltip modal */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4); z-index: 100;
+    align-items: flex-end; justify-content: center;
+    padding: 20px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 28px;
+    width: 100%; max-width: 440px;
+    animation: slideUp 0.3s cubic-bezier(.22,.68,0,1.2);
+  }
+  @keyframes slideUp { from { transform: translateY(40px); opacity:0; } }
+  .modal-cmd { font-family: 'DM Mono', monospace; font-size: 22px; font-weight: 500; color: var(--orange); margin-bottom: 6px; }
+  .modal-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .modal-body { font-size: 15px; line-height: 1.6; color: #444; margin-bottom: 20px; }
+  .modal-copy {
+    width: 100%; background: var(--orange); color: #fff; border: none;
+    border-radius: 12px; padding: 13px;
+    font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .modal-copy:hover { background: #c44420; }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; font-size: 22px;
+    cursor: pointer; color: var(--text-muted);
+  }
+
+  /* Bottom nav arrows */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px;
+    padding: 16px 20px 24px;
+    background: linear-gradient(to top, var(--bg) 70%, transparent);
+    display: flex; justify-content: space-between; gap: 12px;
+    z-index: 10;
+  }
+  .nav-arrow {
+    flex: 1; background: var(--card-bg);
+    border: 1.5px solid #e5e0da; border-radius: 14px;
+    padding: 13px; font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
+    cursor: pointer; color: var(--text); transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .nav-arrow:hover { border-color: var(--orange); color: var(--orange); }
+  .nav-arrow.next { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .nav-arrow.next:hover { background: #c44420; }
+  .nav-arrow:disabled { opacity: 0.3; pointer-events: none; }
+
+  /* Count badge */
+  .count-badge {
+    display: inline-flex; align-items: center;
+    background: #f4f0ec; border-radius: 8px;
+    padding: 3px 10px;
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="bg-burst tl"><div class="burst ghost sm"></div></div>
+  <div class="bg-burst tr"><div class="burst ghost sm"></div></div>
+  <div class="bg-burst bl"><div class="burst ghost sm"></div></div>
+  <div class="bg-burst br"><div class="burst ghost sm"></div></div>
+
+  <div class="cover-logo">
+    <div class="burst"></div>
+    <span>Claude</span>
+  </div>
+
+  <div class="cover-card">
+    <h1>120 Prompt Codes<br>for <span>Claude</span></h1>
+    <p class="subtitle">That Actually Work</p>
+
+    <div class="chapter-pills" id="coverPills"></div>
+
+    <button class="start-btn" onclick="openBook()">
+      Open Book &rarr;
+    </button>
+    <p class="cover-footer">Tap any command to copy a ready-to-use prompt</p>
+  </div>
+</div>
+
+<!-- BOOK -->
+<div id="book">
+  <div class="nav-bar">
+    <button class="nav-back" onclick="showCover()">← Back</button>
+    <div class="nav-progress" id="navProgress"></div>
+  </div>
+
+  <div class="tab-scroll" id="tabScroll"></div>
+
+  <div class="page" id="page">
+    <div class="page-header">
+      <div class="burst" style="width:36px;height:36px;"></div>
+      <h2 id="pageTitle"></h2>
+      <div class="count-badge" id="countBadge"></div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search-input" type="text" placeholder="Search commands..." id="searchInput" oninput="filterCmds()">
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-arrow prev" id="prevBtn" onclick="navigate(-1)">← Prev</button>
+    <button class="nav-arrow next" id="nextBtn" onclick="navigate(1)">Next →</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-cmd" id="modalCmd"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <button class="modal-copy" id="modalCopyBtn" onclick="copyPrompt()">Copy Prompt</button>
+  </div>
+</div>
+
+<script>
+const chapters = [
+  {
+    title: "Business / Strategy",
+    emoji: "💼",
+    commands: [
+      { cmd: "/idea", desc: "generate business ideas", detail: "Give me 5 unique business ideas in the [industry] space that solve a real problem, with brief validation notes for each." },
+      { cmd: "/validate", desc: "validate idea", detail: "Validate this business idea: [idea]. Assess market demand, competition, feasibility, and key risks." },
+      { cmd: "/businessplan", desc: "full business plan", detail: "Create a full business plan for [business]. Include executive summary, market analysis, revenue model, and go-to-market strategy." },
+      { cmd: "/gtm", desc: "go to market strategy", detail: "Build a go-to-market strategy for [product]. Include target customer, channels, messaging, and launch timeline." },
+      { cmd: "/pricing", desc: "pricing strategy", detail: "Suggest a pricing strategy for [product/service]. Include tiers, psychology, competitor comparison, and recommendations." },
+      { cmd: "/revenue", desc: "revenue streams", detail: "List 5 revenue stream models for [business type] with pros, cons, and implementation steps." },
+      { cmd: "/costcut", desc: "reduce costs", detail: "Analyze [business] and suggest 10 ways to reduce operating costs without hurting quality or growth." },
+      { cmd: "/growth", desc: "growth strategy", detail: "Create a 90-day growth strategy for [business]. Include key metrics, channels, and weekly priorities." },
+      { cmd: "/scaling", desc: "scale business", detail: "How do I scale [business] from [current stage] to [next stage]? Give a structured action plan." },
+      { cmd: "/positioning", desc: "brand positioning", detail: "Define brand positioning for [company]. Include target market, value prop, differentiators, and tagline ideas." },
+      { cmd: "/usp", desc: "unique selling point", detail: "Help me craft a compelling USP for [product/service]. Make it clear, specific, and customer-focused." },
+      { cmd: "/competition", desc: "competitor analysis", detail: "Do a competitor analysis for [my product] vs [competitors]. Compare strengths, weaknesses, pricing, and positioning." },
+    ]
+  },
+  {
+    title: "Content Creation",
+    emoji: "✍️",
+    commands: [
+      { cmd: "/ideas", desc: "content ideas", detail: "Give me 10 high-engagement content ideas for [topic/niche] that are trending and shareable on [platform]." },
+      { cmd: "/hooks", desc: "viral hooks", detail: "Write 10 powerful hooks for a post about [topic]. Make them curiosity-driven, surprising, or bold." },
+      { cmd: "/scripts", desc: "full scripts", detail: "Write a full video script for a [length] video about [topic]. Include hook, body, and CTA." },
+      { cmd: "/captions", desc: "captions", detail: "Write 5 engaging Instagram captions for [post topic]. Include emojis and a clear CTA." },
+      { cmd: "/carousel", desc: "carousel content", detail: "Design a 10-slide carousel on [topic]. Give a hook slide, 8 value slides, and a CTA slide." },
+      { cmd: "/reels", desc: "reel ideas", detail: "Give me 7 Reels ideas for [niche] that are trending, easy to film, and highly shareable." },
+      { cmd: "/youtube", desc: "video ideas", detail: "Give me 10 YouTube video ideas for [channel topic] with clickable titles and brief outlines." },
+      { cmd: "/threads", desc: "twitter threads", detail: "Write a viral Twitter/X thread about [topic]. Start with a powerful hook and end with engagement CTA." },
+      { cmd: "/blog", desc: "blog post", detail: "Write a 1000-word SEO-optimized blog post about [topic]. Include H2s, intro, body, and conclusion." },
+      { cmd: "/seo", desc: "optimize content", detail: "Optimize this content for SEO: [paste content]. Suggest keywords, structure improvements, and meta description." },
+      { cmd: "/headlines", desc: "headline ideas", detail: "Write 15 click-worthy headlines for [topic]. Mix curiosity, numbers, how-to, and bold claims." },
+      { cmd: "/repurpose", desc: "reuse content", detail: "Repurpose this [blog post / video script] into: Twitter thread, LinkedIn post, Instagram carousel, and email." },
+    ]
+  },
+  {
+    title: "Coding / Tech",
+    emoji: "💻",
+    commands: [
+      { cmd: "/debug", desc: "find bugs", detail: "Debug this code and explain what's wrong, why it's happening, and how to fix it: [paste code]" },
+      { cmd: "/refactor", desc: "clean code", detail: "Refactor this code to be cleaner, more readable, and follow best practices: [paste code]" },
+      { cmd: "/optimizecode", desc: "improve performance", detail: "Optimize this code for speed and efficiency. Explain each optimization: [paste code]" },
+      { cmd: "/systemdesign", desc: "architecture design", detail: "Design the system architecture for [app/feature]. Include components, data flow, and tech stack recommendations." },
+      { cmd: "/api", desc: "API structure", detail: "Design a RESTful API for [feature]. List endpoints, methods, request/response schemas, and auth approach." },
+      { cmd: "/database", desc: "DB design", detail: "Design a database schema for [app]. Include tables, columns, relationships, and indexing strategy." },
+      { cmd: "/scalability", desc: "scaling approach", detail: "How do I scale [system/app] to handle [X users]? Give a technical roadmap with trade-offs." },
+      { cmd: "/security", desc: "security checks", detail: "Review this code/system for security vulnerabilities and give a prioritized fix list: [paste code/description]" },
+      { cmd: "/testcases", desc: "generate tests", detail: "Write comprehensive unit and integration tests for this function/feature: [paste code]" },
+      { cmd: "/pseudocode", desc: "logic only", detail: "Write pseudocode for [algorithm/feature]. Focus on logic only, no specific language syntax." },
+      { cmd: "/explain", desc: "explain code simply", detail: "Explain this code in simple terms a non-developer could understand: [paste code]" },
+      { cmd: "/review", desc: "full code review", detail: "Do a full code review of this file. Check for bugs, performance, security, and readability: [paste code]" },
+    ]
+  },
+  {
+    title: "Career / Job Help",
+    emoji: "🎯",
+    commands: [
+      { cmd: "/resume", desc: "build resume", detail: "Build a professional resume for a [role] position. My experience: [list]. Make it ATS-optimized." },
+      { cmd: "/coverletter", desc: "write cover letter", detail: "Write a compelling cover letter for [job title] at [company]. My background: [summary]. Make it specific and human." },
+      { cmd: "/interview", desc: "interview prep", detail: "Help me prepare for a [role] interview at [company]. Give likely questions, tips, and what to research." },
+      { cmd: "/questions", desc: "interview questions", detail: "Give me the top 20 interview questions for a [role] position with notes on what they're really testing." },
+      { cmd: "/answers", desc: "strong answers", detail: "Help me answer this interview question strongly using the STAR method: [question]" },
+      { cmd: "/portfolio", desc: "portfolio ideas", detail: "Suggest 5 portfolio project ideas for a [role] that will impress employers in [industry/company type]." },
+      { cmd: "/linkedin", desc: "optimize linkedin", detail: "Optimize my LinkedIn profile for [role]. Rewrite my headline, about section, and suggest skills to add." },
+      { cmd: "/apply", desc: "job application strategy", detail: "Create a 30-day job application strategy for landing a [role] job. Include daily actions and tracking system." },
+      { cmd: "/negotiate", desc: "salary negotiation", detail: "Help me negotiate a salary of [target] for a [role] offer of [current offer]. Give scripts and tactics." },
+      { cmd: "/skills", desc: "skill gap analysis", detail: "Do a skill gap analysis for becoming a [role]. List what I have, what I need, and how to get there." },
+      { cmd: "/careerpath", desc: "career roadmap", detail: "Create a 1-3 year career roadmap to go from [current role] to [target role]. Include milestones and skills." },
+      { cmd: "/freelance", desc: "freelance roadmap", detail: "Help me start freelancing as a [skill]. Give a 90-day launch plan, pricing guide, and first client strategy." },
+    ]
+  },
+  {
+    title: "Personal Branding",
+    emoji: "🌟",
+    commands: [
+      { cmd: "/niche", desc: "define niche", detail: "Help me define my personal brand niche. My skills: [list]. My interests: [list]. Target outcome: [goal]." },
+      { cmd: "/audience", desc: "target audience", detail: "Define my ideal target audience for [niche/topic]. Include demographics, pain points, and where they hang out." },
+      { cmd: "/bio", desc: "optimize bio", detail: "Write 3 versions of my bio (short, medium, long) for [platform] as a [role/niche] creator." },
+      { cmd: "/positioning", desc: "brand positioning", detail: "Help me position my personal brand as [unique angle]. Define my POV, tone, and key messages." },
+      { cmd: "/contentplan", desc: "content strategy", detail: "Build a 30-day content strategy for [platform] around [niche]. Include post types, topics, and posting frequency." },
+      { cmd: "/voice", desc: "brand voice", detail: "Define my brand voice for [niche]. Give 3 voice pillars with descriptions and examples of dos and don'ts." },
+      { cmd: "/story", desc: "personal story", detail: "Help me craft my personal brand story. My journey: [summary]. Make it compelling and relatable." },
+      { cmd: "/authority", desc: "build authority", detail: "Give me a plan to build authority in [niche] over 90 days. Include content, collabs, and proof strategies." },
+      { cmd: "/consistency", desc: "posting system", detail: "Build a sustainable content posting system for [platform] that I can maintain with [X hours/week]." },
+      { cmd: "/monetize", desc: "monetization ideas", detail: "Give me 7 ways to monetize my personal brand in [niche] with estimated revenue potential for each." },
+      { cmd: "/network", desc: "networking strategy", detail: "Create a networking strategy for [goal] in [industry]. Include outreach templates and relationship-building tactics." },
+      { cmd: "/growth", desc: "personal growth plan", detail: "Create a personal development plan to grow from [current state] to [goal] in [timeframe]. Be specific." },
+    ]
+  },
+  {
+    title: "Productivity",
+    emoji: "⚡",
+    commands: [
+      { cmd: "/plan", desc: "daily plan", detail: "Build me a daily plan for tomorrow. My tasks: [list]. My energy peaks: [morning/afternoon/evening]. Optimize it." },
+      { cmd: "/weekly", desc: "weekly plan", detail: "Create a weekly plan for [goals]. Assign tasks to days based on priority and energy requirements." },
+      { cmd: "/prioritize", desc: "what to do first", detail: "Help me prioritize this task list using the Eisenhower Matrix: [paste tasks]" },
+      { cmd: "/focus", desc: "remove distractions", detail: "I'm struggling to focus on [task]. Give me a distraction elimination protocol and focus session structure." },
+      { cmd: "/automate", desc: "automation ideas", detail: "Identify 5 tasks in my workflow I should automate: [describe workflow]. Suggest tools and methods." },
+      { cmd: "/delegate", desc: "what to delegate", detail: "Review my task list and tell me what to delegate, delete, or defer. Tasks: [list]" },
+      { cmd: "/habits", desc: "habit building", detail: "Help me build the habit of [habit]. Create a 30-day habit stack with triggers, cues, and tracking system." },
+      { cmd: "/track", desc: "tracking system", detail: "Design a simple tracking system for [goal]. Include metrics, frequency, and review cadence." },
+      { cmd: "/timeblock", desc: "time blocking", detail: "Create a time-blocked schedule for a productive [day/week] around these commitments: [list]" },
+      { cmd: "/review", desc: "weekly review", detail: "Guide me through a weekly review of [week]. What to celebrate, improve, and focus on next week." },
+      { cmd: "/morningroutine", desc: "start your day right", detail: "Design a morning routine for peak performance. My wake time: [time]. Goals: [list]. Keep it under [X] minutes." },
+      { cmd: "/batchtasks", desc: "group similar tasks", detail: "Group these tasks into batches for focused work sessions: [paste task list]" },
+    ]
+  },
+  {
+    title: "Learning",
+    emoji: "📚",
+    commands: [
+      { cmd: "/learn", desc: "learn any topic", detail: "Teach me [topic] from scratch. I'm a [beginner/intermediate]. Use clear examples and check my understanding." },
+      { cmd: "/roadmap", desc: "learning roadmap", detail: "Create a learning roadmap for [skill/topic]. Include phases, resources, and milestones from beginner to advanced." },
+      { cmd: "/resources", desc: "best resources", detail: "Give me the best free and paid resources to learn [topic]. Include books, courses, channels, and communities." },
+      { cmd: "/books", desc: "recommended books", detail: "Recommend the top 7 books on [topic]. Include a 2-sentence summary and who each book is best for." },
+      { cmd: "/courses", desc: "top courses", detail: "List the best online courses for learning [skill]. Include platform, duration, cost, and skill level." },
+      { cmd: "/practice", desc: "practice plan", detail: "Create a 30-day practice plan for improving at [skill]. Include daily drills, projects, and milestones." },
+      { cmd: "/explain", desc: "simplify topic", detail: "Explain [complex topic] in simple terms. Use analogies and examples. Assume I know nothing about it." },
+      { cmd: "/quiz", desc: "test your knowledge", detail: "Quiz me on [topic]. Give me 10 questions of increasing difficulty and score my answers." },
+      { cmd: "/flashcards", desc: "memory cards", detail: "Create 20 flashcards (question + answer) for learning [topic]. Cover the most important concepts." },
+      { cmd: "/summary", desc: "summarize topic", detail: "Give me a comprehensive summary of [topic/book/concept] I can review in 5 minutes." },
+      { cmd: "/teach", desc: "teach back method", detail: "I'll explain [topic] to you. Correct my understanding, fill gaps, and ask clarifying questions." },
+      { cmd: "/revision", desc: "revision system", detail: "Build a spaced repetition revision system for [subject] I'm studying for [exam/goal]." },
+    ]
+  },
+  {
+    title: "AI Thinking Styles",
+    emoji: "🧠",
+    commands: [
+      { cmd: "/analyst", desc: "deep analysis", detail: "Analyze [topic/situation] deeply. Look at all angles, data, implications, and give a structured report." },
+      { cmd: "/critic", desc: "find flaws only", detail: "Act as a harsh critic. Find every flaw, weakness, and problem in [idea/plan/content]: [paste]" },
+      { cmd: "/optimizer", desc: "improve what's given", detail: "Optimize this for maximum effectiveness. Improve every element without changing the core: [paste]" },
+      { cmd: "/simplify", desc: "explain like beginner", detail: "Explain this as if I'm a complete beginner with no background in the subject: [topic]" },
+      { cmd: "/eli5", desc: "very simple explanation", detail: "Explain [topic] like I'm 5 years old. Use the simplest words and a fun analogy." },
+      { cmd: "/deepdive", desc: "go very detailed", detail: "Give me the deepest possible explanation of [topic]. Don't simplify. I want the full complexity." },
+      { cmd: "/compare", desc: "compare options", detail: "Compare [option A] vs [option B] across all relevant dimensions. Give a clear recommendation." },
+      { cmd: "/proscons", desc: "list pros and cons", detail: "List every pro and con of [decision/idea]. Be exhaustive and include non-obvious trade-offs." },
+      { cmd: "/firstprinciples", desc: "break to basics", detail: "Break down [topic/problem] using first principles thinking. Strip away assumptions and rebuild from fundamentals." },
+      { cmd: "/contrarian", desc: "challenge the idea", detail: "Take the contrarian view on [idea/belief]. Give the strongest case against it." },
+      { cmd: "/devil", desc: "argue the other side", detail: "Argue the opposite of [position] as convincingly as possible. Don't hold back." },
+      { cmd: "/steelman", desc: "best version of argument", detail: "Give me the strongest possible version of the argument for [position], better than most people make it." },
+    ]
+  },
+  {
+    title: "Execution / Output",
+    emoji: "🚀",
+    commands: [
+      { cmd: "/ghost", desc: "final answer only", detail: "Answer this with zero explanation — just the final output, nothing else: [question/task]" },
+      { cmd: "/minimal", desc: "shortest possible response", detail: "Answer in the fewest words possible. No fluff, no explanation: [question]" },
+      { cmd: "/brief", desc: "3 to 5 lines max", detail: "Answer in 3-5 lines maximum. Be direct and clear: [question/task]" },
+      { cmd: "/expand", desc: "detailed explanation", detail: "Give me a fully expanded, detailed explanation of [topic]. Leave nothing out." },
+      { cmd: "/stepbystep", desc: "clear steps", detail: "Break down [task/process] into clear, numbered steps. Be specific and actionable." },
+      { cmd: "/checklist", desc: "actionable checklist", detail: "Turn [task/goal/process] into a practical checklist I can follow and check off." },
+      { cmd: "/framework", desc: "structured framework", detail: "Give me a reusable framework for [type of task/decision]. Include steps, questions, and criteria." },
+      { cmd: "/blueprint", desc: "implementation plan", detail: "Create a detailed implementation blueprint for [project/goal]. Include phases, tasks, owners, and timeline." },
+      { cmd: "/playbook", desc: "repeatable system", detail: "Build a playbook for [repeated task/process] that anyone on my team could follow." },
+      { cmd: "/roadmap", desc: "timeline based steps", detail: "Create a timeline-based roadmap for [goal]. Show what happens in week 1, month 1, month 3, month 6." },
+      { cmd: "/draft", desc: "rough first version", detail: "Write a rough first draft of [content/plan]. Don't make it perfect — just get ideas down fast." },
+      { cmd: "/polish", desc: "clean and refine output", detail: "Polish and refine this until it's excellent. Improve clarity, flow, and impact: [paste content]" },
+    ]
+  },
+  {
+    title: "Advanced Prompt Control",
+    emoji: "⚙️",
+    commands: [
+      { cmd: "/role", desc: "assign role", detail: "You are a [expert role]. Respond to everything from that expert's perspective with their vocabulary and frameworks." },
+      { cmd: "/context", desc: "give context", detail: "Here's context for all my questions in this session: [background info]. Use this for every response." },
+      { cmd: "/constraints", desc: "set limits", detail: "Answer this with these constraints: [list constraints like word count, format, tone, etc.]: [question]" },
+      { cmd: "/format", desc: "define format", detail: "Format your response as [table/JSON/bullet list/numbered list/markdown]: [question or task]" },
+      { cmd: "/tone", desc: "choose tone", detail: "Answer this in a [formal/casual/bold/empathetic/humorous] tone: [question]" },
+      { cmd: "/style", desc: "writing style", detail: "Write in the style of [author/brand/publication]. Capture their voice, rhythm, and word choices: [task]" },
+      { cmd: "/examples", desc: "provide examples", detail: "For everything you tell me, provide 2-3 concrete real-world examples to illustrate the point." },
+      { cmd: "/step", desc: "force step thinking", detail: "Think through this step by step before giving your final answer. Show your reasoning: [question]" },
+      { cmd: "/iterate", desc: "improve response", detail: "Here's your previous response: [paste]. Now improve it by [specific improvement]. Make it better." },
+      { cmd: "/critic", desc: "self critique", detail: "After answering [question], critique your own response. What's missing, weak, or could be better?" },
+      { cmd: "/refine", desc: "refine output", detail: "Refine this output to be tighter, clearer, and more impactful. Remove anything unnecessary: [paste]" },
+      { cmd: "/retry", desc: "regenerate response", detail: "Your last answer wasn't quite right. Try again with a completely different approach to: [question]" },
+    ]
+  }
+];
+
+let currentChapter = 0;
+let activeModal = null;
+
+// Build cover pills
+const coverPills = document.getElementById('coverPills');
+chapters.forEach((ch, i) => {
+  const pill = document.createElement('button');
+  pill.className = 'chapter-pill';
+  pill.textContent = ch.emoji + ' ' + ch.title;
+  pill.onclick = () => openBook(i);
+  coverPills.appendChild(pill);
+});
+
+// Build tabs
+const tabScroll = document.getElementById('tabScroll');
+chapters.forEach((ch, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn';
+  btn.textContent = ch.emoji + ' ' + ch.title;
+  btn.onclick = () => goToChapter(i);
+  tabScroll.appendChild(btn);
+});
+
+function openBook(idx = 0) {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('book').style.display = 'block';
+  goToChapter(idx);
+}
+
+function showCover() {
+  document.getElementById('cover').style.display = 'flex';
+  document.getElementById('book').style.display = 'none';
+}
+
+function goToChapter(idx) {
+  currentChapter = idx;
+  document.getElementById('searchInput').value = '';
+  renderPage();
+  updateTabs();
+  updateNav();
+  // Scroll tab into view
+  const tabs = tabScroll.querySelectorAll('.tab-btn');
+  tabs[idx]?.scrollIntoView({ inline: 'center', behavior: 'smooth' });
+}
+
+function renderPage(filter = '') {
+  const ch = chapters[currentChapter];
+  document.getElementById('pageTitle').textContent = ch.title;
+  document.getElementById('navProgress').textContent = `${currentChapter + 1} / ${chapters.length}`;
+
+  const cmds = filter
+    ? ch.commands.filter(c => c.cmd.includes(filter) || c.desc.includes(filter))
+    : ch.commands;
+
+  document.getElementById('countBadge').textContent = `${cmds.length} commands`;
+
+  const list = document.getElementById('cmdList');
+  list.innerHTML = '';
+  cmds.forEach(cmd => {
+    const item = document.createElement('div');
+    item.className = 'cmd-item';
+    item.innerHTML = `
+      <span class="cmd-name">${cmd.cmd}</span>
+      <span class="cmd-sep">—</span>
+      <span class="cmd-desc">${cmd.desc}</span>
+    `;
+    item.onclick = () => openModal(cmd);
+    list.appendChild(item);
+  });
+}
+
+function filterCmds() {
+  renderPage(document.getElementById('searchInput').value.toLowerCase());
+}
+
+function updateTabs() {
+  tabScroll.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i === currentChapter);
+  });
+}
+
+function updateNav() {
+  document.getElementById('prevBtn').disabled = currentChapter === 0;
+  document.getElementById('nextBtn').disabled = currentChapter === chapters.length - 1;
+}
+
+function navigate(dir) {
+  goToChapter(currentChapter + dir);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openModal(cmd) {
+  activeModal = cmd;
+  document.getElementById('modalCmd').textContent = cmd.cmd;
+  document.getElementById('modalTitle').textContent = cmd.desc.charAt(0).toUpperCase() + cmd.desc.slice(1);
+  document.getElementById('modalBody').textContent = cmd.detail;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('overlay')) {
+    document.getElementById('overlay').classList.remove('open');
+  }
+}
+
+async function copyPrompt() {
+  if (!activeModal) return;
+  try {
+    await navigator.clipboard.writeText(activeModal.detail);
+    const btn = document.getElementById('modalCopyBtn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => { btn.textContent = 'Copy Prompt'; }, 2000);
+  } catch(e) {
+    alert(activeModal.detail);
+  }
+}
+</script>
+</body>
+</html>
